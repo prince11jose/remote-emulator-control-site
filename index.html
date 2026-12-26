@@ -122,6 +122,11 @@ pre.code { background: rgba(0,0,0,0.35); border: 1px solid var(--card-edge); bor
 .term .ok { color: #8ee39b; }
 .doc ol { padding-left: 22px; margin-bottom: 14px; }
 .doc ol li { margin-bottom: 8px; }
+.shots { display: flex; gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 8px 4px 18px; margin-top: 34px; -webkit-overflow-scrolling: touch; }
+.shot { flex: 0 0 auto; width: 230px; scroll-snap-align: start; text-align: center; }
+.shot img { display: block; width: 230px; height: auto; aspect-ratio: 9 / 16; border-radius: 22px; border: 1px solid var(--card-edge); box-shadow: 0 10px 30px rgba(0,0,0,0.35); background: #fff; }
+.shot figcaption { margin-top: 10px; font-size: .92rem; color: var(--ink-dim); }
+@media (min-width: 1000px) { .shots { justify-content: flex-start; } }
 </style>
 </head>
 <body>
@@ -130,6 +135,7 @@ pre.code { background: rgba(0,0,0,0.35); border: 1px solid var(--card-edge); bor
     <a class="logo" href="index.html"><img class="mark" src="img/icon.png" alt="" width="34" height="34"> Remote Emulator</a>
     <nav class="top">
       <a href="#features">Features</a>
+      <a href="#screens">Screenshots</a>
       <a href="#ai">AI control</a>
       <a href="#plans">Plans</a>
       <a href="#faq">FAQ</a>
@@ -165,6 +171,20 @@ pre.code { background: rgba(0,0,0,0.35); border: 1px solid var(--card-edge); bor
       <div class="card"><div class="ico">🪵</div><h3>Logs, shell and screenshots</h3><p>Follow logcat live, run shell commands, list and manage apps, and save screenshots, all from your phone.</p></div>
       <div class="card"><div class="ico">🤖</div><h3>AI control with MCP</h3><p>Connect Claude or any MCP-capable assistant. It can install, tap, type, read the screen and check logs and crashes for you.</p></div>
       <div class="card"><div class="ico">🔒</div><h3>Private and secure</h3><p>Every connection is encrypted. Each emulator runs in its own isolated container, and its screen is never recorded.</p></div>
+    </div>
+  </section>
+
+  <section id="screens">
+    <h2>See it in action</h2>
+    <p class="lead">Real screenshots of Remote Emulator, running a Pixel 8a in the cloud. Swipe for more.</p>
+    <div class="shots">
+      <figure class="shot"><img src="img/screens/my-emulators.png" alt="My emulators: a running Google Pixel 8a with Open and Tools buttons, and the free trial's minutes left" width="720" height="1280" loading="lazy"><figcaption>Your emulators</figcaption></figure>
+      <figure class="shot"><img src="img/screens/live-screen.png" alt="The Pixel 8a's home screen streamed live, with Back, Home, Recents and keyboard buttons" width="720" height="1280" loading="lazy"><figcaption>Live screen</figcaption></figure>
+      <figure class="shot"><img src="img/screens/pick-a-phone.png" alt="Pick a phone: Google Pixel models with screen sizes, and the Android version" width="720" height="1280" loading="lazy"><figcaption>Pick a phone</figcaption></figure>
+      <figure class="shot"><img src="img/screens/logs.png" alt="Live logcat with a filter and Debug, Info, Warnings and Errors chips" width="720" height="1280" loading="lazy"><figcaption>Live logs</figcaption></figure>
+      <figure class="shot"><img src="img/screens/shell.png" alt="A shell command and its output on the emulator" width="720" height="1280" loading="lazy"><figcaption>Shell</figcaption></figure>
+      <figure class="shot"><img src="img/screens/free-trial.png" alt="The free trial conditions, shown before the trial starts" width="720" height="1280" loading="lazy"><figcaption>Trial terms up front</figcaption></figure>
+      <figure class="shot"><img src="img/screens/plans.png" alt="Plans: Free trial, Starter and Pro with hours and limits" width="720" height="1280" loading="lazy"><figcaption>Plans</figcaption></figure>
     </div>
   </section>
 
