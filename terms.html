@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Terms of Service · Remote Emulator</title>
+<meta name="description" content="The terms for using the Remote Emulator app and service.">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/icon.png">
+<style>
+:root {
+  --bg: #0a0f1a;
+  --bg2: #0f1a2e;
+  --card: rgba(255, 255, 255, 0.055);
+  --card-edge: rgba(255, 255, 255, 0.12);
+  --ink: #eef4fb;
+  --ink-dim: #a9bbd1;
+  --blue: #1a73e8;
+  --blue-deep: #0b5cad;
+  --amber: #7cc4ff;
+  --teal: #7cc4ff;
+  --radius: 18px;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  background: var(--bg); color: var(--ink); line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+body::before {
+  content: ""; position: fixed; inset: 0; z-index: -1;
+  background:
+    radial-gradient(1100px 600px at 85% -10%, rgba(124, 196, 255, 0.12), transparent 60%),
+    radial-gradient(1000px 700px at 10% 0%, rgba(26, 115, 232, 0.22), transparent 55%),
+    linear-gradient(180deg, var(--bg2), var(--bg) 40%);
+}
+.wrap { max-width: 1060px; margin: 0 auto; padding: 0 22px; }
+.wrap.narrow { max-width: 780px; padding-bottom: 70px; }
+header.site { display: flex; align-items: center; justify-content: space-between; padding: 20px 0; }
+.logo { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.12rem; color: var(--ink); text-decoration: none; }
+.logo .mark { width: 34px; height: 34px; border-radius: 9px; box-shadow: 0 4px 18px rgba(26, 115, 232, 0.45); }
+.logo .dot {
+  width: 34px; height: 34px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--blue), var(--amber));
+  display: grid; place-items: center; font-size: .95rem; font-weight: 800; color: #fff;
+  box-shadow: 0 4px 18px rgba(26, 115, 232, 0.45);
+}
+nav.top { display: flex; gap: 22px; font-size: .93rem; }
+nav.top a, a.back { color: var(--ink-dim); text-decoration: none; }
+nav.top a:hover, a.back:hover { color: var(--ink); }
+@media (max-width: 620px) { nav.top { display: none; } }
+
+.hero { padding: 72px 0 40px; text-align: center; }
+.hero h1 { font-size: clamp(2.1rem, 5.6vw, 3.4rem); line-height: 1.14; font-weight: 800; letter-spacing: -.02em; max-width: 840px; margin: 0 auto; }
+.grad { background: linear-gradient(90deg, #7cc4ff, #1a73e8, #7cc4ff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.hero p.sub { max-width: 660px; margin: 22px auto 0; color: var(--ink-dim); font-size: 1.08rem; }
+.cta-row { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin-top: 34px; }
+.btn { display: inline-flex; align-items: center; gap: 9px; padding: 13px 26px; border-radius: 999px; text-decoration: none; font-weight: 600; font-size: .98rem; transition: transform .15s ease; }
+.btn:hover { transform: translateY(-2px); }
+.btn-primary { color: #fff; background: linear-gradient(135deg, var(--blue), var(--blue-deep)); box-shadow: 0 8px 26px rgba(26, 115, 232, 0.5); }
+.btn-ghost { color: var(--ink); background: var(--card); border: 1px solid var(--card-edge); }
+.cta-note { margin-top: 14px; font-size: .84rem; color: var(--ink-dim); }
+
+.demo { margin: 52px auto 0; max-width: 560px; background: var(--card); border: 1px solid var(--card-edge); border-radius: var(--radius); padding: 22px 24px; text-align: left; }
+.demo .line { padding: 10px 0; border-bottom: 1px solid var(--card-edge); }
+.demo .line:last-child { border-bottom: none; }
+.demo .src { color: var(--ink-dim); font-size: .95rem; }
+.demo .src span { font-size: .75rem; text-transform: uppercase; letter-spacing: .08em; color: var(--amber); margin-right: 8px; }
+.demo .en { font-size: 1.08rem; font-weight: 600; }
+
+section { padding: 64px 0 10px; }
+section h2 { font-size: clamp(1.6rem, 3.6vw, 2.2rem); text-align: center; letter-spacing: -.01em; }
+section p.lead { text-align: center; color: var(--ink-dim); max-width: 640px; margin: 12px auto 0; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 18px; margin-top: 34px; }
+.card { background: var(--card); border: 1px solid var(--card-edge); border-radius: var(--radius); padding: 22px; }
+.card .ico { font-size: 1.6rem; }
+.card h3 { margin: 10px 0 6px; font-size: 1.08rem; }
+.card p { color: var(--ink-dim); font-size: .95rem; }
+.steps { counter-reset: s; }
+.steps .card h3::before { counter-increment: s; content: counter(s); display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--blue); color: #fff; font-size: .85rem; margin-right: 10px; }
+.langs { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 30px; }
+.langs span { background: var(--card); border: 1px solid var(--card-edge); border-radius: 999px; padding: 7px 14px; font-size: .92rem; }
+.langs span small { color: var(--ink-dim); margin-left: 6px; }
+details { background: var(--card); border: 1px solid var(--card-edge); border-radius: 14px; padding: 16px 20px; margin-top: 12px; }
+details summary { cursor: pointer; font-weight: 600; }
+details p { color: var(--ink-dim); margin-top: 10px; font-size: .95rem; }
+.faq { max-width: 760px; margin: 30px auto 0; }
+footer { margin-top: 70px; padding: 30px 0 50px; border-top: 1px solid var(--card-edge); color: var(--ink-dim); font-size: .9rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+footer a { color: var(--ink-dim); }
+
+/* policy pages */
+.doc h1 { font-size: clamp(1.7rem, 4vw, 2.3rem); letter-spacing: -.02em; margin: 20px 0 6px; }
+.doc .updated { color: var(--ink-dim); font-size: .9rem; margin-bottom: 34px; }
+.doc h2 { font-size: 1.25rem; margin: 38px 0 12px; text-align: left; }
+.doc p, .doc li { color: var(--ink-dim); font-size: .97rem; }
+.doc p { margin-bottom: 14px; }
+.doc strong { color: var(--ink); }
+.doc ul { padding-left: 22px; margin-bottom: 14px; }
+.doc li { margin-bottom: 8px; }
+.doc a { color: var(--teal); }
+.doc table { width: 100%; border-collapse: collapse; margin: 16px 0 24px; background: var(--card); border: 1px solid var(--card-edge); border-radius: 12px; overflow: hidden; font-size: .93rem; }
+.doc th, .doc td { text-align: left; padding: 12px 14px; vertical-align: top; border-bottom: 1px solid var(--card-edge); }
+.doc tr:last-child td { border-bottom: none; }
+.doc th { color: var(--ink); background: rgba(255, 255, 255, 0.04); }
+.doc td:first-child { color: var(--ink); }
+.table-scroll { overflow-x: auto; }
+
+.plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 18px; margin-top: 34px; }
+.plan { background: var(--card); border: 1px solid var(--card-edge); border-radius: var(--radius); padding: 22px; display: flex; flex-direction: column; }
+.plan.pick { border-color: var(--blue); box-shadow: 0 8px 30px rgba(26, 115, 232, 0.25); }
+.plan h3 { font-size: 1.1rem; }
+.plan .price { font-size: 1.7rem; font-weight: 800; margin: 8px 0 2px; }
+.plan .price small { font-size: .9rem; font-weight: 500; color: var(--ink-dim); }
+.plan ul { list-style: none; margin-top: 12px; color: var(--ink-dim); font-size: .94rem; }
+.plan li { padding: 5px 0; border-top: 1px solid var(--card-edge); }
+.plan li:first-child { border-top: none; }
+.soon { display: inline-flex; align-items: center; padding: 13px 26px; border-radius: 999px; font-weight: 600; font-size: .98rem; color: #fff; background: linear-gradient(135deg, var(--blue), var(--blue-deep)); box-shadow: 0 8px 26px rgba(26, 115, 232, 0.5); }
+pre.code { background: rgba(0,0,0,0.35); border: 1px solid var(--card-edge); border-radius: 12px; padding: 14px 16px; overflow-x: auto; font-size: .86rem; color: var(--ink); margin: 18px auto 0; max-width: 760px; text-align: left; }
+.term { max-width: 640px; margin: 52px auto 0; background: #070b14; border: 1px solid var(--card-edge); border-radius: var(--radius); padding: 18px 20px; text-align: left; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .86rem; color: var(--ink-dim); }
+.term b { color: var(--teal); font-weight: 600; }
+.term .ok { color: #8ee39b; }
+.doc ol { padding-left: 22px; margin-bottom: 14px; }
+.doc ol li { margin-bottom: 8px; }
+</style>
+</head>
+<body>
+<div class="wrap narrow doc">
+  <header class="site">
+    <a class="logo" href="index.html"><img class="mark" src="img/icon.png" alt="" width="34" height="34"> Remote Emulator</a>
+    <a class="back" href="index.html">← Back to site</a>
+  </header>
+
+  <h1>Terms of Service</h1>
+  <p class="updated">Last updated: 26 December 2026</p>
+
+  <p>These terms cover the Remote Emulator Android app and service ("the service"), made by Prince Jose P ("the developer"). By creating an account or using the service you agree to them. If you don't agree, please don't use it. Google Play's terms also apply to anything you download or buy there.</p>
+
+  <h2>Your account</h2>
+  <p>You need an account, made with Google, GitHub or an email and password. Keep your sign-in and your API tokens safe: anyone with them can use your emulators and your plan's hours. You're responsible for what happens with your account, including what an AI assistant you connect does with it.</p>
+
+  <h2>Free trial</h2>
+  <ul>
+    <li>Each person gets <strong>5 minutes</strong> of emulator time once, free. The clock runs only while your emulator is running, not while it starts.</li>
+    <li>Free trials run on spare cloud capacity, so a trial session can stop early without warning. Paid plans run on standard capacity.</li>
+    <li>When the 5 minutes are used up, your emulator stops and you need a plan to keep using emulators. Your emulator and its data are kept for 30 days, so you can carry on after you subscribe.</li>
+    <li>One free trial per person. Accounts made to get extra trials may be closed.</li>
+  </ul>
+
+  <h2>Plans and billing</h2>
+  <ul>
+    <li>Plans give a number of emulator hours each month, and limits on how many emulators you keep and run at once, as shown in the app. Unused hours don't carry over.</li>
+    <li>Subscriptions are billed and renewed automatically by Google Play until you cancel. Cancel any time in the Play Store app; your plan stays until the end of the period you paid for. Refunds follow Google Play's refund policy.</li>
+    <li>When a plan's hours run out, your emulators stop until the next month or until you change plans.</li>
+    <li>Emulators stop by themselves after a period with nobody connected, so idle time isn't counted.</li>
+    <li>On a Team plan, the subscriber can add and remove members, and all members share the plan's hours.</li>
+  </ul>
+
+  <h2>Fair use</h2>
+  <p>You agree not to:</p>
+  <ul>
+    <li>Use emulators for anything illegal, or to harm, spy on or harass anyone.</li>
+    <li>Attack, scan or overload other systems, send spam, or mine cryptocurrency.</li>
+    <li>Create fake accounts, fake reviews, fake installs, fake ad clicks or other fake app activity.</li>
+    <li>Try to reach other users' emulators or the servers that run them, or get around the trial, the plan limits or the security of the service.</li>
+    <li>Resell or share access to the service outside a Team plan.</li>
+  </ul>
+  <p>The developer may stop emulators or close accounts that break these terms.</p>
+
+  <h2>Your content</h2>
+  <p>Apps, files and data you put on an emulator stay yours. You give the developer permission to store and run them only to provide the service to you. You're responsible for having the right to use what you install. Emulators are test devices: don't put production secrets or other people's personal data on them. See the <a href="privacy.html">Privacy Policy</a>.</p>
+
+  <h2>AI assistants</h2>
+  <p>If you connect an AI assistant, it acts on your emulators with your permissions. The assistant and its provider are not part of the service, and their own terms apply to them.</p>
+
+  <h2>Emulators are not real phones</h2>
+  <p>Emulators are virtual devices. They may behave differently from real phones, and some hardware, such as the camera and sensors, may be missing or simulated. Check important results on a real device.</p>
+
+  <h2>Ownership</h2>
+  <p>The app, the service, its name, design and code belong to the developer or the people who licensed them. Using the service gives you a personal, non-transferable licence to use it. It doesn't transfer ownership.</p>
+
+  <h2>No warranty</h2>
+  <p>The service is provided "as is" and "as available". The developer works to keep it running and secure, but doesn't promise that it will always be available, be free of errors, keep every emulator's data, or suit your needs. Keep your own copies of anything important.</p>
+
+  <h2>Limit on liability</h2>
+  <p>As far as the law allows, the developer is not responsible for indirect or unexpected losses from using the service, such as lost data or lost earnings. If the developer is found responsible for anything else, the most the developer will owe you is what you paid for the service in the 12 months before the claim. Nothing in these terms takes away rights that consumer law gives you and that can't be removed by agreement.</p>
+
+  <h2>Changes and ending</h2>
+  <p>The developer may update the service, the plans or these terms. When the terms change, the new version is posted here with a new date, and using the service after that means you accept it. You can stop at any time by cancelling your plan in Google Play and deleting your account. The developer may stop offering the service.</p>
+
+  <h2>Law</h2>
+  <p>These terms are governed by the laws of India. Any dispute goes to the courts of India, unless the law where you live gives you the right to bring it there.</p>
+
+  <h2>Contact</h2>
+  <p>Questions about these terms: <a href="mailto:play-support@princejose.dev">play-support@princejose.dev</a></p>
+  <p>See also our <a href="privacy.html">Privacy Policy</a>.</p>
+</div>
+</body>
+</html>
